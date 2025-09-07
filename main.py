@@ -1,13 +1,3 @@
-"""Interactive ray tracing demo with static ceiling camera and a bouncing fireball.
-
-Features:
-	- Static ceiling camera (no spin) looking downward.
-	- Click launches a glowing fireball that bounces up to 3 times then vanishes.
-	- Emissive radial gradient + point light contribution + flicker/decay.
-	- Dynamic internal resolution scaling (UP/DOWN keys) for performance.
-	- Press 'f' to save a full 1280x720 frame to frame.png.
-	- Optional Numba acceleration placeholder (vector path is typically fast already).
-"""
 
 from __future__ import annotations
 import math, time
@@ -15,9 +5,9 @@ import pygame
 import numpy as np
 
 try:
-		from numba import njit  # noqa: F401 (placeholder for future accelerated paths)
+		from numba import njit
 		NUMBA_AVAILABLE = True
-except Exception:  # pragma: no cover - numba optional
+except Exception: 
 		NUMBA_AVAILABLE = False
 
 WIDTH, HEIGHT = 1280, 720
